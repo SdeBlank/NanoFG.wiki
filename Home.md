@@ -1,3 +1,3 @@
 # NanoFG
-NanoFG is a fusion detection pipeline made for Oxford Nanopore Sequencing data. In short, NanoFG uses the ENSEMBL database to find structural variations (SVs) that produce fusions between two genes. It remaps these SVs using LAST to increase the breakpoint accuracy and reports fusions in the vcf and produces a visual overview of the fusion and possibly affected protein domains.
+NanoFG is a fusion detection pipeline made for Oxford Nanopore Sequencing data. NanoFG uses the ENSEMBL database to find structural variations (SVs) that produce fusions between two genes. It remaps these SVs using LAST to increase the breakpoint accuracy and reports fusions in the vcf and produces a visual overview of the fusion and possibly affected protein domains.
 
