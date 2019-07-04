@@ -6,7 +6,9 @@ NanoFG is a fusion detection pipeline made for Oxford Nanopore Sequencing data. 
 2. Located in the NanoFG directory, run:
 
 `virtualenv venv -p </path/to/python> 
+
 . venv/bin/activate
+
 pip install -r requirements.txt
 `
 
