@@ -5,6 +5,7 @@ NanoFG is a fusion detection pipeline made for Oxford Nanopore Sequencing data. 
 Samtools &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; http://samtools.sourceforge.net/
 
 Wtdbg2 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; https://github.com/ruanjue/wtdbg2
+LAST
 
 NanoSV &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; https://github.com/mroosmalen/nanosv
 
@@ -22,13 +23,19 @@ bash NanoFG.sh -b BAM [-v VCF] [-s SELECTION] [-cc] [-df] [-dc]
 ```
 # Main parameters
 
-##### MANDATORY
+### REQUIRED
+
+---
 
 **-b|--bam**
 
 Path to bamfile
 
-##### MAIN OPTIONAL 
+---
+
+### OPTIONAL
+
+---
 
 **-v|--vcf**
 
