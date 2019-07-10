@@ -8,7 +8,7 @@ Wtdbg2 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; https://github.com/ruanjue/wtd
 
 LAST &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; http://last.cbrc.jp/doc/last.html
 
-NanoSV &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; https://github.com/mroosmalen/nanosv
+NanoSV (1.2.4) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; https://github.com/mroosmalen/nanosv
 
 # Installation
 1. Download [NanoFG](https://github.com/SdeBlank/NanoFG) from github
