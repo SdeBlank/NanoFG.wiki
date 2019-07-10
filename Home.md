@@ -20,7 +20,7 @@ pip install -r requirements.txt
 ```
 # How to run
 ```
-bash NanoFG.sh -b BAM [-v VCF] [-s SELECTION] [-cc] [-df] [-dc]
+bash NanoFG.sh -b </path/to/BAM> [-v </path/to/VCF>] [-s SELECTION_REGION] [-cc] [-df] [-dc]
 ```
 # Main parameters
 
