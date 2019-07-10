@@ -4,9 +4,9 @@ NanoFG is a fusion detection pipeline made for Oxford Nanopore Sequencing data. 
 # Required tools
 Samtools &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; http://samtools.sourceforge.net/
 
-Minimap2 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; https://github.com/lh3/minimap2
+Minimap2 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; https://github.com/lh3/minimap2 (Only if using fastq as input)
 
-Wtdbg2 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; https://github.com/ruanjue/wtdbg2
+Wtdbg2 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; https://github.com/ruanjue/wtdbg2 (Only if consensus creation (-cc) is activated)
 
 LAST &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; http://last.cbrc.jp/doc/last.html
 
@@ -22,13 +22,23 @@ pip install -r requirements.txt
 ```
 # How to run
 ```
-bash NanoFG.sh -b </path/to/BAM> [-v </path/to/VCF>] [-s SELECTION] [-cc] [-df] [-dc]
+bash NanoFG.sh -f </path/to/fastq> [-s selection] [-cc] [-df] [-dc]
+```
+or
+```
+bash NanoFG.sh -b </path/to/bam> [-v </path/to/vcf>] [-s selection] [-cc] [-df] [-dc]
 ```
 # Main parameters
 
 ### REQUIRED
 
 ---
+
+**-f|--fastq**
+
+Path to fastq
+
+### or
 
 **-b|--bam**
 
@@ -46,7 +56,9 @@ Path to vcf
 
 ---
 
-**-s|--selection  Regions to select from the bamfiles (separated by ',')**
+**-s|--selection**
+
+Regions to select from the bamfiles (separated by ',')
 
 Accepted formats:
 - Direct region (e.g. 17:7565097-7590856 )
