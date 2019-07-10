@@ -4,6 +4,8 @@ NanoFG is a fusion detection pipeline made for Oxford Nanopore Sequencing data. 
 # Required tools
 Samtools &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; http://samtools.sourceforge.net/
 
+Minimap2 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; https://github.com/lh3/minimap2
+
 Wtdbg2 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; https://github.com/ruanjue/wtdbg2
 
 LAST &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; http://last.cbrc.jp/doc/last.html
