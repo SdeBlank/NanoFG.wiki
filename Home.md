@@ -12,7 +12,7 @@ NanoSV (1.2.4) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; https://github.com/mroosmale
 
 # Installation
 1. Download [NanoFG](https://github.com/SdeBlank/NanoFG) from github
-2. Located in the NanoFG directory, run:
+2. From the NanoFG directory, run:
 ```
 virtualenv venv -p </path/to/python>
 . venv/bin/activate
