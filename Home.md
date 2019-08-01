@@ -1,5 +1,9 @@
 # NanoFG
-NanoFG is a fusion detection pipeline made for Oxford Nanopore Sequencing data. NanoFG uses the ENSEMBL database to find structural variations (SVs) that produce fusions between two genes. It remaps these SVs using LAST to increase the breakpoint accuracy and reports fusions in the vcf and produces a visual overview of the fusion and possibly affected protein domains.
+NanoFG is a fusion detection pipeline made for Oxford Nanopore Sequencing data. NanoFG uses the ENSEMBL database to find structural variations (SVs) that produce fusions between two genes. It remaps these SVs using LAST to increase the breakpoint accuracy and reports fusions. It produces a default of 4 output files:
+- .vcf file containing all candidate fusion genes
+- .txt file containing information on all correct fusion genes
+- .pdf file containing a visual overview of the detected fusion genes
+- .primers text file containing primers for fusion validation
 
 # Required tools
 Samtools &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; http://samtools.sourceforge.net/
@@ -22,11 +26,11 @@ pip install -r requirements.txt
 ```
 # How to run
 ```
-bash NanoFG.sh -f </path/to/fastq> [-s selection] [-cc] [-df] [-dc]
+bash NanoFG.sh -f </path/to/fastq> [-n sample_name ] [-s selection] [-cc] [-df] [-dc]
 ```
 or
 ```
-bash NanoFG.sh -b </path/to/bam> [-v </path/to/vcf>] [-s selection] [-cc] [-df] [-dc]
+bash NanoFG.sh -b </path/to/bam> [-v </path/to/vcf>] [-n sample_name ] [-s selection] [-cc] [-df] [-dc]
 ```
 # Main parameters
 
@@ -53,6 +57,12 @@ Path to bamfile
 **-v|--vcf**
 
 Path to vcf
+
+---
+
+**-n|--name**
+
+Name of the sample to give to output files
 
 ---
 
