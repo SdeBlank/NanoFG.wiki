@@ -95,43 +95,43 @@ When activated, NanoFG does not remove any intermediate files created during its
 
 # Steps
 
-#### 1. Minimap2 mapping
+### 1. Minimap2 mapping
 
 Mapping of the reads in the fastq file using default settings '-x map-ont -a --MD'
 
-#### opt. Region selection
+### opt. Region selection
 
 Selection of regions from BAM file with samtools if parameter **-s|--selection** is given
 
 First, 'samtools -L region_bedfile BAM'  is used to select all read names that span a certain region. These read names are then used to select all reads (primary and supplementary alignments) that are partly located in the selected region using 'samtools view BAM | grep -f file_with_read_names'.
 
-#### 2. SV calling (NanoSV or Sniffles)
+### 2. SV calling (NanoSV or Sniffles)
 
 By default, NanoSV is used to detect SVs from the minimap2 mapped reads. It uses 
 
-#### 3. Fusion candidate extraction
+### 3. Fusion candidate extraction
 
 Using the .vcf file created by NanoSV, the ENSEMBL database is used to annotate all breakpoints with genes the are located in. If a breakpoint overlap with 2 different genes, it is flagged as a possible fusion gene. Using pysam, all reads that support the breakpoint are extracted.
 
-#### opt. Consensus calling
+### opt. Consensus calling
 
 Perform consensus calling on the extracted read for every SV if parameter **-cc|--consensus_calling** is given
 
 Consensus calling is done by wtdbg2 using the parameters '-x ont -g 3g'
 
-#### 4. LAST mapping
+### 4. LAST mapping
 
 All extracted reads are mapped with LAST, as LAST produces a more accurate breakpoint position than minimap2. 
 
-#### SV calling (NanoSV)
+### SV calling (NanoSV)
 
 SV calling is performed by NanoSV.
 
-#### Checking the candidate fusion genes and adding additional flags
+### Checking the candidate fusion genes and adding additional flags
 
 We first link breakpoints that are on the same read to produce a representation of that area of the genome. If the intermediate small SVs are smaller than 1 kb, we link the first and last SV in the read as a separate SV, giving the possibility to find a complex fusion gene. After this step we check if any SV can produce a correct fusion and flag them by using information of ENSEMBL and NanoSV and produce a pdf overview of all the fusions in the sample.
 
-#### Producing output
+### Producing output
 
 NanoFG produces a default of 4 output files:
 - .vcf file containing all candidate fusion genes
