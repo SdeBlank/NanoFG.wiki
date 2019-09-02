@@ -66,6 +66,12 @@ Name of the sample to give to output files
 
 ---
 
+**-cf|--complex_fusion**
+
+If activated, NanoFG links together SVs that occur on the same read. Fusions can be found where a small SV inbetween the two genes might inhibit normal NanoFG from detecting a fusion.
+
+---
+
 **-s|--selection**
 
 Regions to select from the bamfiles (separated by ',')
@@ -107,7 +113,7 @@ First, 'samtools -L region_bedfile BAM'  is used to select all read names that s
 
 ### 2. SV calling (NanoSV or Sniffles)
 
-By default, NanoSV is used to detect SVs from the minimap2 mapped reads. It uses 
+By default, NanoSV is used to detect SVs from the minimap2 mapped reads.
 
 ### 3. Fusion candidate extraction
 
@@ -123,13 +129,17 @@ Consensus calling is done by wtdbg2 using the parameters '-x ont -g 3g'
 
 All extracted reads are mapped with LAST, as LAST produces a more accurate breakpoint position than minimap2. 
 
-### SV calling (NanoSV)
+### 5. SV calling (NanoSV)
 
 SV calling is performed by NanoSV.
 
+### opt. Complex fusion detection
+
+Perform complex fusion detection if parameter **-cf|--complex_fusion** is given. Multiple breakpoints that occur on the same read are linked to produce a representation of that area of the genome. The first and last break-end in the read are then reported as a separate SV next to all separate breakpoint, giving the possibility to find a complex fusion gene where small SVs have occurred at the fusion breakpoint that inhibit default NanoFG from detecting the fusion.
+
 ### Checking the candidate fusion genes and adding additional flags
 
-We first link breakpoints that are on the same read to produce a representation of that area of the genome. If the intermediate small SVs are smaller than 1 kb, we link the first and last SV in the read as a separate SV, giving the possibility to find a complex fusion gene. After this step we check if any SV can produce a correct fusion and flag them by using information of ENSEMBL and NanoSV and produce a pdf overview of all the fusions in the sample.
+Any SV that can produce a correct fusion are determined and additionally flagged by using information of ENSEMBL and NanoSV and produce a pdf overview of all the fusions in the sample.
 
 ### Producing output
 
