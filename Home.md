@@ -6,15 +6,21 @@ NanoFG is a fusion detection pipeline made for Oxford Nanopore Sequencing data. 
 - .primers text file containing primers for fusion validation
 
 # Required tools
+
+## Mandatory
+
 #### Samtools (1.7) - http://samtools.sourceforge.net/
 
 #### Minimap2 (2.6) - https://github.com/lh3/minimap2 
 
-#### Wtdbg2 (2.2) - https://github.com/ruanjue/wtdbg2 
-
 #### LAST (921) - http://last.cbrc.jp/doc/last.html
 
 #### NanoSV (1.2.4) - https://github.com/mroosmalen/nanosv
+
+## Optional
+
+#### Wtdbg2 (2.2) - https://github.com/ruanjue/wtdbg2 
+
 
 # Installation
 1. Download [NanoFG](https://github.com/SdeBlank/NanoFG) from github
@@ -135,7 +141,7 @@ SV calling is performed by NanoSV.
 
 ### opt. Complex fusion detection
 
-Perform complex fusion detection if parameter **-cf|--complex_fusion** is given. Multiple breakpoints that occur on the same read are linked to produce a representation of that area of the genome. The first and last break-end in the read are then reported as a separate SV next to all separate breakpoint, giving the possibility to find a complex fusion gene where small SVs have occurred at the fusion breakpoint that inhibit default NanoFG from detecting the fusion.
+Perform complex fusion detection if parameter **-cf|--complex_fusion** is given. Multiple breakpoints that occur on the same read are linked to produce a representation of that area of the genome. The first and last break-end in the read are then reported as a additional SV, giving the possibility to find a complex fusion gene where small SVs have occurred at the fusion breakpoint that inhibit default NanoFG from detecting the fusion.
 
 ### Checking the candidate fusion genes and adding additional flags
 
