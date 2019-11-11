@@ -44,102 +44,107 @@ bash NanoFG.sh -b </path/to/bam> [-v </path/to/vcf>] [-n sample_name ] [-s selec
 
 ---
 
-**-f|--fastq**
-
+**-f | --fastq**
+```
 Path to fastq
+```
 
 ### or
 
-**-b|--bam**
-
+**-b | --bam**
+```
 Path to bamfile
-
+```
 ---
 
 ### OPTIONAL
 
 ---
 
-**-v|--vcf**
-
+**-v | --vcf**
+```
 Path to vcf
-
+```
 ---
 
-**-n|--name**
-
+**-n | --name**
+```
 Name of the sample to give to output files
-
+```
 ---
 
-**-cf|--complex_fusion**
-
-If activated, NanoFG links together SVs that occur on the same read. Fusions can be found where a small SV inbetween the two genes might inhibit normal NanoFG from detecting a fusion.
-
+**-cf | --complex_fusion**
+```
+If activated, NanoFG links together SVs that occur on the same read. 
+Fusions can be found where a small SV inbetween the two genes might inhibit normal NanoFG from detecting a fusion.
+```
 ---
 
-**-s|--selection**
-
+**-s | --selection**
+```
 Regions to select from the bamfiles (separated by ',')
 
 Accepted formats:
 - Direct region (e.g. 17:7565097-7590856 )
 - Ensembl identifier (e.g. ENSG00000141510)
 - Common gene name (e.g. TP53)
-
+```
 ---
 
-**-cc|--consensus_calling**
-
-Creates a consensus of all supporting reads for a breakpoint before calling fusions. Increases the accuracy of breakpoint detection, which is especially important for exon-exon fusions. Only activate if there is sufficient coverage to create a consensus.
-
+**-cc | --consensus_calling**
+```
+Creates a consensus of all supporting reads for a breakpoint before calling fusions. 
+Increases the accuracy of breakpoint detection, which is especially important for exon-exon fusions. 
+Only activate if there is sufficient coverage to create a consensus.
+```
 ---
 
-**-df|--dont_filter**
-
+**-df | --dont_filter**
+```
 When activated, NanoFG does not filter breakpoints before and during its steps.
-
+```
 ---
 
-**-dc|--dont_clean**
-
-When activated, NanoFG does not remove any intermediate files created during its process. Important if you want to keep the consensus sequences of the fusion gene after running NanoFG.
-
+**-dc | --dont_clean**
+```
+When activated, NanoFG does not remove any intermediate files created during its process. 
+Important if you want to keep the consensus sequences of the fusion gene after running NanoFG.
+```
 # Steps
 
-### 1. Minimap2 mapping
+### Minimap2 mapping
 
 Mapping of the reads in the fastq file using default settings '-x map-ont -a --MD'
 
-### opt. Region selection
+### (optional) Region selection
 
 Selection of regions from BAM file with samtools if parameter **-s|--selection** is given
 
 First, 'samtools -L region_bedfile BAM'  is used to select all read names that span a certain region. These read names are then used to select all reads (primary and supplementary alignments) that are partly located in the selected region using 'samtools view BAM | grep -f file_with_read_names'.
 
-### 2. SV calling (NanoSV or Sniffles)
+### SV calling (NanoSV or Sniffles)
 
 By default, NanoSV is used to detect SVs from the minimap2 mapped reads.
 
-### 3. Fusion candidate extraction
+### Fusion candidate extraction
 
-Using the .vcf file created by NanoSV, the ENSEMBL database is used to annotate all breakpoints with genes the are located in. If a breakpoint overlap with 2 different genes, it is flagged as a possible fusion gene. Using pysam, all reads that support the breakpoint are extracted.
+Using the .vcf file created by NanoSV, the ENSEMBL database is used to annotate all breakpoints with overlapping genes. If a breakpoint overlaps with 2 different genes, it is flagged as a possible fusion gene. Using pysam, all reads that support the breakpoint are extracted.
 
-### opt. Consensus calling
+### (optional) Consensus calling
 
-Perform consensus calling on the extracted read for every SV if parameter **-cc|--consensus_calling** is given
+Perform consensus calling on the extracted read for every SV if parameter **-cc | --consensus_calling** is given
 
 Consensus calling is done by wtdbg2 using the parameters '-x ont -g 3g'
 
-### 4. LAST mapping
+### LAST mapping
 
-All extracted reads are mapped with LAST, as LAST produces a more accurate breakpoint position than minimap2. 
+All extracted reads are mapped again with LAST, as LAST produces a slightly more accurate breakpoint position than minimap2. 
 
-### 5. SV calling (NanoSV)
+### SV calling (NanoSV)
 
 SV calling is performed by NanoSV.
 
-### opt. Complex fusion detection
+### (optional) Complex fusion detection
 
 Perform complex fusion detection if parameter **-cf|--complex_fusion** is given. Multiple breakpoints that occur on the same read are linked to produce a representation of that area of the genome. The first and last break-end in the read are then reported as a additional SV, giving the possibility to find a complex fusion gene where small SVs have occurred at the fusion breakpoint that inhibit default NanoFG from detecting the fusion.
 
