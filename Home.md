@@ -168,4 +168,4 @@ Multiple settings can affect the possibility of NanoFG to detect fusion genes
 
 * In the NanoSV config files (in NanoFG/files/) the minimal SV supporting reads (cluster_count) needed to detect SVs is set on 2. With very low coverage, changing this to 1 might make NanoFG detect these fusions but might increase the false positive ratio
 
-* If a SV is located in a hard to map area, the breakpoint might be reported in different location in that region. By default, the maximum distance for NanoSV to consider two breakpoints similar is 10 (cluster_distance). Increasing this might lead to the detection of new SVs
+* If a SV is located in a hard to map area, the breakpoint might be reported in different location in that region. By default, the maximum distance for NanoSV to consider two breakpoints similar is 100 (cluster_distance). Increasing this might lead to the detection of new SVs
