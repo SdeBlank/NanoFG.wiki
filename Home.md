@@ -14,12 +14,12 @@ _Li, H. et al. The Sequence Alignment/Map format and SAMtools. Bioinformatics 25
 ### Minimap2 (2.6) - https://github.com/lh3/minimap2
 _Li, H. (2018). Minimap2: pairwise alignment for nucleotide sequences. Bioinformatics, 34:3094-3100._
 
-### LAST (921) - http://last.cbrc.jp/doc/last.html
-_Kielbasa, S. M., Wan, R., Sato, K., Horton, P. & Frith, M. C. Adaptive seeds tame genomic sequence comparison. Genome Research 21, 487–493 (2011)._
-
 ### NanoSV (1.2.4) - https://github.com/mroosmalen/nanosv
 _Cretu Stancu, M. et al. Mapping and phasing of structural variation in patient genomes using nanopore sequencing. Nat. Commun. 8, 1326 (2017)._
 ## Optional
+
+### LAST (921) - http://last.cbrc.jp/doc/last.html
+_Kielbasa, S. M., Wan, R., Sato, K., Horton, P. & Frith, M. C. Adaptive seeds tame genomic sequence comparison. Genome Research 21, 487–493 (2011)._
 
 ### Wtdbg2 (2.2) - https://github.com/ruanjue/wtdbg2 
 _Ruan, J. and Li, H. (2019) Fast and accurate long-read assembly with wtdbg2. Nat Methods_
@@ -132,6 +132,14 @@ When activated, NanoFG does not filter breakpoints before and during its steps.
 When activated, NanoFG does not remove any intermediate files created during its process. 
 Important if you want to keep the consensus sequences of the fusion gene after running NanoFG.
 ```
+
+**-wl | --without_last**
+```
+When activated, minimap2 instead of last is used for remapping fusion candidates after optional consensus creation and complex fusion detection.
+LAST has previously been used as it showed more accurate read mapping over minimap2. 
+However, newer versions of minimap2 have shown similar qualities with massive increase in speed ad the lack of additional required files.
+```
+
 # Steps
 
 ### Minimap2 mapping
@@ -158,9 +166,9 @@ Perform consensus calling on the extracted read for every SV if parameter **-cc 
 
 Consensus calling is done by wtdbg2 using the parameters '-x ont -g 3g'
 
-### LAST mapping
+### LAST (or minimap2) mapping
 
-All extracted reads are mapped again with LAST, as LAST produces a slightly more accurate breakpoint position than minimap2. 
+All extracted reads are mapped again with LAST, as LAST previously have been show to produce a slightly more accurate breakpoint position than minimap2. 
 
 ### SV calling (NanoSV)
 
