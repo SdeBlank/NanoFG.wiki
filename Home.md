@@ -40,6 +40,26 @@ or
 ```
 bash NanoFG.sh -b </path/to/bam> [-v </path/to/vcf>] [-n sample_name ] [-s selection] [-cc] [-df] [-dc]
 ```
+
+The human reference fasta input NanoFG can run with is currently limited to fasta files with a setup where the name is the chromosome number:
+
+```
+>1 (Instead of Chr1)
+NNNNN
+>2
+NNNNN
+># etc.
+```
+
+Creation can be done by downloading the reference from:
+
+ftp://ftp.ncbi.nlm.nih.gov/genomes/archive/old_genbank/Eukaryotes/vertebrates_mammals/Homo_sapiens/GRCh37.p13/seqs_for_alignment_pipelines/
+
+and running
+```
+sed 's/>chr/>/' </PATH/TO/REFERENCE_FASTA> > </PATH/TO/RESULT_FASTA>
+```
+
 # Main parameters
 
 ### REQUIRED
